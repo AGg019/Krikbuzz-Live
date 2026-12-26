@@ -2,7 +2,7 @@ import React,{useEffect,useMemo,useState} from "react";
 import {io} from "socket.io-client";
 import {Activity, Bell, ChevronRight, CircleHelp, Crown, Flame, MessageCircle, Radio, Send, ShieldCheck, Sparkles, Trophy, Wifi, WifiOff} from "lucide-react";
 
-const API=import.meta.env.VITE_API_URL||"http://localhost:4000";
+const API=import.meta.env.VITE_API_URL||"https://krikbuzz-live-8zp3.onrender.com";
 const fmt=(n)=>String(n).padStart(2,"0");
 export default function App(){
  const [user,setUser]=useState(()=>{try{return JSON.parse(localStorage.getItem("kb_user"))}catch{return null}});
