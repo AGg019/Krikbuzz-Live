@@ -29,9 +29,11 @@ function load() {
 }
 let db = load();
 function save() {
-  const tmp = DATA_FILE + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
-  fs.renameSync(tmp, DATA_FILE);
+  try {
+    fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 2));
+  } catch (error) {
+    console.error("Database save error:", error);
+  }
 }
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: "*" } });
